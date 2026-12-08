@@ -9,7 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('contenus', function (Blueprint $table) {
-            $table->increments('id');
+            $table->id();
             $table->string('titre', 150);
             $table->string('chemin_fichier', 255)->nullable();
             $table->text('texte')->nullable();
