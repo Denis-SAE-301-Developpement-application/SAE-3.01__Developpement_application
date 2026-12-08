@@ -1,0 +1,144 @@
+/* CSS Reset */ 
+    
+*{
+    margin : 0 ;
+    padding : 0 ;
+    font-family: 'Poppins', sans-serif; 
+    box-sizing: border-box; /* évite les débordements non voulus */
+}
+
+html {
+    scroll-behavior: smooth; /* Pour que les animation lors de clique sur la navbar sous plus smooth */
+}
+
+/*---- Déclaration des couleurs pour chaque thèmes ----*/
+
+body.light {
+    --bg-color: #F7F4E9;
+    --text-color: #040316;
+    --primary-color: #C87E6F;
+    --secondary-color: #A3B899;
+    --accent-color: #F7F1E4;
+}
+
+/* A changer quans on aura la pallette en dark_mode */
+body.dark {
+    --bg-color: #ffff;
+    --text-color: #ffff;
+    --primary-color: #ffff;  
+    --secondary-color: #ffff;  
+    --accent-color: #ffff;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+
+/*------------------------  Header section  ------------------------*/
+
+.gride-line {
+    display: grid; /* Pour dire que c'est une grille */
+    width: 100%; /* Prendre tout de la fenetre */
+}
+
+.item {
+    border-color: var(--accent-color) ;
+    border-width: 0.20cap ;
+    position: relative; /* Pour le déplacer par rapport a sa position initiale + devient un parent */
+}
+
+.item1 {
+    grid-column-start: 1 ;
+    grid-column-end: 2 ;
+    grid-row-start: 1 ;
+    grid-row-end: 2 ;
+
+    border-bottom: solid;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px; /*pour pas que le logo soit serre */
+}
+
+.item2 {
+    grid-column-start: 2 ;
+    grid-column-end: 4 ;
+    grid-row-start: 1 ;
+    grid-row-end: 2 ;
+
+    border-bottom: solid;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+    padding: 0 40px;
+}
+
+
+/*---------- Personalisation des grille de l'Accueil ---------*/
+
+/*---- logo_gride_1  ----*/
+
+.logo {
+    width: 150px ; /* Pour qu'on puissent la voir en entier */
+    height: auto;
+    object-fit: contain;
+}
+
+/*---- Navbar-menu_gride_2  ----*/
+
+.navbar {
+    background: var(--bg-color); 
+    cursor: pointer;
+
+    border:solid ; 
+    border-width: 0.5px;
+
+    width: 100%;
+    max-width: 700px ;
+    height: 70px ;
+    margin: 0 auto;
+    border-radius: 15px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 6px 6px 12px var(--primary-color),
+                -6px -6px 12px  var(--primary-color);
+}
+
+nav ul {    
+    display: flex; /* pour qu'il soit un minimum responsive */
+}
+
+nav ul li {
+    background: var(--primary-color) ; 
+    cursor: pointer;
+
+    width: 120px ;
+    height: 50px ;
+    border-radius: 18px;
+    margin: 15px;
+    position: relative;
+        
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+nav ul li a {
+    color: var(--bg-color) ;
+    text-decoration: none ; /* Pour enlever le soulignage des options */
+    font-size: 20px; /* Taille de police d'écriture */
+    font-weight: 700;
+    padding: 20px;
+    position: relative; /* Pour le déplacer par rapport a sa position initiale + devient un parent */
+}
+

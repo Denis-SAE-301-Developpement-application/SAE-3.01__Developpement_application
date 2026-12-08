@@ -1,21 +1,10 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MoodAligner</title>
-    
-    <sript src="https://unpkg.com/lucide@latest"></script> <!-- Pour les icons  -->
-     <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Pour la typographie  -->
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- Pour la typographie  -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
-    <!-- Liaison des fichier depuis Vite -->
-    @vite(['resources/css/style_about.css', 'resources/js/script_about.js'])
-    
-</head>
-<body>
+@include('html_structure.begin')
 
-    <div id="header">
+@push('styles')
+    @vite(['resources/css/style_about.css', 'resources/js/script_about.js'])
+@endpush
+
+    <div id="Content_page">
       <div class="container">
 
         <div class="premier_message">
@@ -40,6 +29,5 @@
 
       </div>
     </div>
-
-</body>
-</html>
+    
+@include('html_structure.end')
