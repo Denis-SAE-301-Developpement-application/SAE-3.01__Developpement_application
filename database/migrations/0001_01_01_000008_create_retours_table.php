@@ -9,11 +9,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('retours', function (Blueprint $table) {
-            $table->increments('id');
+            $table->id();
             $table->boolean('utile');
             $table->date('date_retour');
-            $table->unsignedInteger('user_id')->nullable();
-            $table->unsignedInteger('contenu_id');
 
             $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
             $table->foreignId('contenu_id')->constrained('contenus')->cascadeOnDelete();
