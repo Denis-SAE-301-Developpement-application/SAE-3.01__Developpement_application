@@ -17,7 +17,6 @@ return new class extends Migration
             $table->decimal('arousal', 4, 2);
             $table->string('auteur', 100)->nullable();
             $table->boolean('actif')->default(true);
-            $table->unsignedInteger('categorie_id');
             $table->timestamps();
 
             $table->foreignId('categorie_id')->constrained('categories_contenu')->cascadeOnDelete();
