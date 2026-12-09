@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\IndexController; // Pour integrer le fichier Index
 use App\Http\Controllers\AboutController; // Pour integrer le fichier About
 use App\Http\Controllers\For_usController; // Pour integrer le fichier For_us
+use App\Http\Controllers\Form_QuestionController; // Pour integrer le fichier form_question
 
 
 /*
@@ -23,6 +24,9 @@ Route::get('/' , [IndexController::class, 'index'])->name('index') ;
 
 /*pour For_us*/
 Route::get('/for_us', [For_usController::class, 'for_us'])->name('for_us');
+
+/*pour Form_quetion*/
+Route::get('/form_question', [Form_QuestionController::class, 'form_question'])->name('form_question');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
