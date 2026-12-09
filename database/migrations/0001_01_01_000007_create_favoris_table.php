@@ -9,9 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('favoris', function (Blueprint $table) {
-            $table->increments('id');
-            $table->unsignedInteger('user_id');
-            $table->unsignedInteger('contenu_id');
+            $table->id();
 
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('contenu_id')->constrained('contenus')->cascadeOnDelete();
