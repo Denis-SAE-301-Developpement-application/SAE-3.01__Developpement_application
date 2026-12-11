@@ -10,6 +10,7 @@
         <div class="premier_message">
           <p>Hello World</p> 
           <h1>Cette Page est La page USER CONTENUE  !!!!</>
+          <a href="/form_question"> <i data-lucide="play"></i> </a>
         </div>
 
       </div>
