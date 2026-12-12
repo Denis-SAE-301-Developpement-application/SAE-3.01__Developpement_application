@@ -1,4 +1,4 @@
-console.log("ok");
+/* La partie sur le formulaire */
     document.getElementById('moodlinerForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const form = e.target;
@@ -26,3 +26,5 @@ console.log("ok");
     document.getElementById('moodlinerForm').addEventListener('reset', function() {
       document.getElementById('resultat').textContent = '';
     });
+    
+
