@@ -17,7 +17,7 @@ class Form_QuestionController extends Controller {
     public function form_data(Request $requete) { 
         
         /* Traitement des données du form recu */
-        $response = $requete->all() ; /* en théorie ressemble a :  [ "q1" => "value" , "q2" => "value" .... ] */
+        $reponse = $requete->all() ; /* en théorie ressemble a :  [ "q1" => "value" , "q2" => "value" .... ] */
 
         /* Correspondance avec q1 : value => data-x (Valence) */ 
         $q1_resultat_valence = [
@@ -46,13 +46,25 @@ class Form_QuestionController extends Controller {
             "5" => [ 'x' => 1.0 ,  'y' => 1.0 ],
         ] ;
             
-        $x1 = $q1Map[(int) $validated['q1']];
-        $y1 = $q2Map[(int) $validated['q2']];
+        $x1 = $q1_resultat_valence [  $reponse['q1'] ] ;
+        $y1 = $q2_resultat_arousal [  $reponse['q2'] ] ;
         
-        $x2 = $q3Map[(int) $validated['q3']]['x'];
-        $y2 = $q3Map[(int) $validated['q3']]['y'];
+        $x2 = $q3_resultat_mix [  $reponse['q3'] ] ['x'] ;
+        $y2 = $q3_resultat_mix [  $reponse['q3'] ] ['y'] ;
         
-        $data = [ $x1 , $y2 , $x3 , $y3 ] ; 
+        /* Partie avec les tags : */
+        
+        $tags = [] ; 
+        
+        if ( $reponse['q4'] == 'oui' ) {
+            $tags[] = 'stabilise_anxiete' ;
+        }
+        
+        if ( $reponse['q5'] == 'oui' ) {
+            $tags[] = 'lucidite' ;
+        }
+        
+        $data = [ $x1 , $y1 , $x2 , $y2 , $tags ] ; 
         return $data ;    
     }
 
@@ -63,7 +75,7 @@ class Form_QuestionController extends Controller {
     
     public function form_submit() { 
     
-        $data = $this->form_data(Request $requete);
+        $data = $this->form_data(Request $requete) ;
         
         
         
