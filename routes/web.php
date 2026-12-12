@@ -8,6 +8,7 @@ use App\Http\Controllers\For_usController; // Pour integrer le fichier For_us
 use App\Http\Controllers\Form_QuestionController; // Pour integrer le fichier form_question
 use App\Http\Controllers\UserPageController; // Pour integrer le fichier user_page
 
+/*-------------------------------------- PARTIE : GET du site --------------------------------------*/
 
 /*
 * rajouter Route::middleware('auth')->group(function () {} 
@@ -41,5 +42,10 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+/*-------------------------------------- PARTIE : POST du site --------------------------------------*/
+
+Route::post('/form_question/form_submit', [Form_QuestionController::class, 'form_submit'])->name('form_submit');
+
 
 require __DIR__.'/auth.php';
