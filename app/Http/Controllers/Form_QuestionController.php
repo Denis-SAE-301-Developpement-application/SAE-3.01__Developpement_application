@@ -67,7 +67,29 @@ class Form_QuestionController extends Controller {
         $data = [ $x1 , $y1 , $x2 , $y2 , $tags ] ; 
         return $data ;    
     }
+    
+    /* Cette fonction détermine la zone en fonction de la valence/arousal */
+    
+    public function ZoneIntervale( $valence , $arousal ) {
+        
+        /* Définir l'interval arousal/valence [-1,1] */
+        $x = max( -1.0, min( 1.0 , $valence ) ) ; /* exemple : min(1.0,-1.9) => -1.9 puis max(-1.0,-1.9) => -1.0 bornée */
+        $y = max( -1.0, min( 1.0 , $arousal ) ) ;
 
+        /* Zone 1 : Neutre donc 1/4 sur le rayon (0,0) */
+        $z_neutre = 0.25 ; 
+        
+        /* Je fais comme dans la SAE : Python avec distanceEuclidienne */
+        $distanceEuclidienne = ($x * $x) + ($y * $y) ;
+
+        if ( $distanceEuclidienne <= ($z_neutre * $z_neutre) ) {
+            return 'NEUTRE' ;
+        }
+        
+        /* Je suis K.O je continue demain si quelqu'un vois ce message */
+
+    }
+    
     
     /* Pour faire le calcule des réponse recu 
      * Meme nom que l'action dans le formulaire 
@@ -75,11 +97,15 @@ class Form_QuestionController extends Controller {
     
     public function form_submit() { 
     
-        $data = $this->form_data(Request $requete) ;
+        $data = $this->form_data(Request $requete) ; /* acquisition des données valence,arousal,tags liées au réponse du formulaire */
+          
+        /* Calcule de Valence,Arousal avec les réponse des 3 première questions */
+        $valence = round( (0.65 * $x1) + (0.35 * $x2) , 2 ) ; /* 65% sur la plus important (q1) et réequilibrage avec (q3) sur axe valence seulement */
+        $arousal = round( (0.65 * $y1) + (0.35 * $y2) , 2 ) ; /* 65% sur la plus important (q1) et réequilibrage avec (q3) sur axe arousal seulement */
         
+        $zone = $this->ZoneIntervale( $valence , $arousal ) ; /* fonction pour déterminer la zone de l'utilisateur (mood) */
         
-        
-        return ;    
+
     }
 
 
