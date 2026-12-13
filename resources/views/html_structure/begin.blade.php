@@ -35,10 +35,10 @@
                     <div class="navbar">
                         <nav>
                             <ul>
-                                <li> <a href="#Accueil"> Accueil </a> </li>
-                                <li> <a href="#Pour Vous"> Pour Vous </a> </li>
-                                <li> <a href="#A propos">  A propos</a> </li>
-                                <li> <a href="#Connexion"> Connexion </a> </li>
+                                <li> <a href="/"> Accueil </a> </li>
+                                <li> <a href="/for_us"> Pour Vous </a> </li>
+                                <li> <a href="/about_us">  A propos</a> </li>
+                                <li> <a href="/login"> Connexion </a> </li>
                             </ul> 
                         </nav>
                     </div>

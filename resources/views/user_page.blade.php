@@ -10,7 +10,21 @@
         <div class="premier_message">
           <p>Hello World</p> 
           <h1>Cette Page est La page USER CONTENUE  !!!!</>
-          <a href="/form_question"> <i data-lucide="play"></i> </a>
+            
+            <!--Teste pour voir si ma session avec mes calcule sont bien envoyée  -->
+            @php($mood = session('mood_session'))
+
+            @if ($mood)
+                <div>
+                    <p> Zone : {{ $mood['zone'] }} </p>
+                    <p> Valence : {{ $mood['valence'] }}</p>
+                    <p> Arousal : {{ $mood['arousal'] }}</p>
+                    <p> Tags : {{ implode(', ', $mood['tags'] ?? []) }}  </p>
+                </div>
+            @else
+                <p>Vous n'avez pas répondu au formulaire !!</p>
+            @endif
+
         </div>
 
       </div>
