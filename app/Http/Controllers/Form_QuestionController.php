@@ -83,11 +83,75 @@ class Form_QuestionController extends Controller {
         $distanceEuclidienne = ($x * $x) + ($y * $y) ;
 
         if ( $distanceEuclidienne <= ($z_neutre * $z_neutre) ) {
-            return 'NEUTRE' ;
+            return 'Neutre' ;
         }
         
-        /* Je suis K.O je continue demain si quelqu'un vois ce message */
+        /* Baser sur le Modèl Circomplexe de James Russel 
+         * COmment sa marche je les ai séparer sur les base des 4 cadrant qui eux 
+         * meme séparer en deux (droite/gauche/milieu) . par ailleurs la zone se nomme par 
+         * rapport a l'émotion centrale des deux limite de l'intervale sur laquelle 
+         * elle est présente donc au final 12 zone + 1 zone (la zone Neutre) .
+         * (possiblement une v2 avec 16 zone rajout (haut/bas/gauche/droite/milieu) )
+         * ps : Il faudrais avoir une bd de content plus imposant pour cela .
+        */    
+        
+        /* Partie haut gauche */  
+        if ( $x < 0 && $y >= 0 ) {
+            
+            if ( $y >= 0.5 ) { /*droite*/
+                return 'Colère_tendu' ; 
+            } 
+            elseif ( $x <= -0.5 ) { /*gauche*/
+                return 'Colère_frustration' ;
+            } 
+            else { 
+                return 'Colère_milieu' ; /* zone_milieu : émotion pure , pile sur la limite des deux zone */
+            }
+        }
+        
+        /* Partie haut droite */ 
+        if ( $x >= 0 && $y >= 0 ) {
+        
+            if ( $y >= 0.5 ) { /*gauche*/
+                return 'Exicté_alert' ;
+            } 
+            elseif ( $x >= 0.5 ) { /*droite*/
+                return 'Exicté_heureux' ;
+            } 
+            else {
+                return 'Exitée_milieu' ; /* zone_milieu : émotion pure , pile sur la limite des deux zone */
+            }
+        }
 
+        /* Partie bas gauche */ 
+        if ( $x < 0 && $y < 0 ) {
+        
+            if ( $y <= -0.5 ) { /*droite*/
+                return 'Déprimer_fatiguer' ;
+            } 
+            elseif ($x <= -0.5) { /*gauche*/
+                return 'Déprimer_triste' ;
+            } 
+            else {
+                return 'Déprimer_milieu'; /* zone_milieu : émotion pure , pile sur la limite des deux zone */
+            }
+        }
+
+        /* Partie bas droite */
+        if ( $x >= 0  && $y < 0 ) {
+        
+            if ( $y <= -0.5 ) { /*droite*/
+                return 'Apaisé_content' ;
+            } 
+            elseif ( $x >= 0.5 ) { /*gauche*/
+                return 'Apaisé_calm';
+            } 
+            else {
+                return 'Apaisé_milieu'; /* zone_milieu : émotion pure , pile sur la limite des deux zone */
+            }
+        }
+        
+        return 'Neutre' ;  /* sécurité on ne sait jamais si erreur dans mes calcules de limite */
     }
     
     
@@ -95,16 +159,35 @@ class Form_QuestionController extends Controller {
      * Meme nom que l'action dans le formulaire 
     */
     
-    public function form_submit() { 
+    public function form_submit( Request $requete ) { 
     
-        $data = $this->form_data(Request $requete) ; /* acquisition des données valence,arousal,tags liées au réponse du formulaire */
+        $data = $this->form_data($requete) ; /* acquisition des données valence,arousal,tags liées au réponse du formulaire */
           
         /* Calcule de Valence,Arousal avec les réponse des 3 première questions */
-        $valence = round( (0.65 * $x1) + (0.35 * $x2) , 2 ) ; /* 65% sur la plus important (q1) et réequilibrage avec (q3) sur axe valence seulement */
-        $arousal = round( (0.65 * $y1) + (0.35 * $y2) , 2 ) ; /* 65% sur la plus important (q1) et réequilibrage avec (q3) sur axe arousal seulement */
+        
+        /* 65% sur la plus important (q1) et réequilibrage avec (q3) sur axe valence seulement */
+        $valence = round( (0.65 * $data[0] ) + (0.35 * $data[2]) , 2 ) ;
+        
+        /* 65% sur la plus important (q1) et réequilibrage avec (q3) sur axe arousal seulement */
+        $arousal = round( (0.65 * $data[1]) + (0.35 * $data[3]) , 2 ) ; 
+        
         
         $zone = $this->ZoneIntervale( $valence , $arousal ) ; /* fonction pour déterminer la zone de l'utilisateur (mood) */
         
+        /* Création du tableau content les données final envoyer vers la page user_page */
+        
+        $data_mood = [
+            'valence' => $valence ,
+            'arousal' => $arousal ,
+            'zone'    => $zone ,
+            'tags'    => $data[4] ?? []  , /* cas si aucun tags n'est donnée a l'utilisateur */
+        ] ;
+
+        /* crée la session pour l'envoi des donner */
+        $requete->session()->put('mood_session', $data_mood);
+
+        /* envoyer la session vers la page user_page */
+        return redirect()->route('user_page');
 
     }
 
