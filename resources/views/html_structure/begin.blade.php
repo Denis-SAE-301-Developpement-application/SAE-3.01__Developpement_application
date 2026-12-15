@@ -38,7 +38,7 @@
                                 <li> <a href="/"> Accueil </a> </li>
                                 <li> <a href="/for_us"> Pour Vous </a> </li>
                                 <li> <a href="/about_us">  A propos</a> </li>
-                                <li> <a href="/login"> Connexion </a> </li>
+                                <li> <a href="/register"> Connexion </a> </li>
                             </ul> 
                         </nav>
                     </div>
