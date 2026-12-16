@@ -12,6 +12,8 @@ class UserPageController extends Controller {
     public function user_page() {
         return view('user_page') ;
     }
+                            
+                                /*------------------- 1 - étape  -----------------*/
 
     /* Cette fonction permet de crée la requete qui sera envoyer 
      * a la db afin que tout les contenue ne sois pas directement
@@ -70,6 +72,46 @@ class UserPageController extends Controller {
         
         return $choix_contenu ;
     }
+
+                                        /*------------------- 2 - étape  -----------------*/
+     /* Cette fonction permet 
+     */    
+     
+    public function requete_vers_neutre_user( array $mood_session , int $limite = 30 ) : Collection {
+    
+        $valence = $mood_session['valence']  ;
+        $arousal = $mood_session['arousal']  ;
+
+
+        return ;
+    }
+    
+     
+    public function etape_2_TransitionNeutre( array $mood_session , Collection $contenue ) {
+        
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     /* Cette fonction permet de lire la session envoyer depuis le formulaire 
