@@ -19,10 +19,10 @@ class UserPageController extends Controller {
      * contenue de meme arousal/valence que l'émotion de l'utilisateur
      */    
 
-    public function requete_contenue_user(array $moodSession, float $marge = 0.4, int $limite = 5): Collection  {
+    public function requete_contenue_user(array $mood_session, float $marge = 0.4, int $limite = 25): Collection  {
     
-        $valence = $moodSession['valence'] ;
-        $arousal = $moodSession['arousal'] ;
+        $valence = $mood_session['valence'] ;
+        $arousal = $mood_session['arousal'] ;
     
         /* Ici je crée l'intervale des contenue que je vais pouvoir utiliser , valence */
         $contenue_min_valence = max( -1.0, $valence - $marge ) ;
@@ -41,8 +41,7 @@ class UserPageController extends Controller {
         return $requete_sql_contenu ;
         
     }
-    
-    
+
      /* Cette fonction permet 
      */    
      
@@ -50,32 +49,29 @@ class UserPageController extends Controller {
         
         $valence = $mood_session['valence'] ;
         $arousal = $mood_session['arousal'] ;
-        $user_tags = is_array( $mood_session['tags'] ) ? $moodSession['tags'] : [] ; /* sécuriter pour ne pas rechercher si aucun tags */
+        $user_tags = is_array( $mood_session['tags'] ) ? $mood_session['tags'] : [] ; /* sécuriter pour ne pas rechercher si aucun tags */
         
-        
-        return $contenus->sortBy(function ($item) use ($xu, $yu, $userTags) {
-        
-            $xc = (float) ($item->valence ?? 0.0);
-            $yc = (float) ($item->arousal ?? 0.0);
-
-            $distanceVersUser = sqrt((($xc - $xu) ** 2) + (($yc - $yu) ** 2));
-
-            $itemTags = is_array($item->tags ?? null) ? $item->tags : [];
+        $choix_contenue = $contenue->sortBy( function ($item) use ( $valence , $arousal , $user_tags ) {
             
-            $hasMatchingTag = count(array_intersect($userTags, $itemTags)) > 0;
-            $bonusTag = $hasMatchingTag ? -0.15 : 0.0;
+            /* On prend les arousal et valence du contenu */
+            $valence_contenu = $item->valence ;
+            $arousal_contenu = $item->arousal ;
+            
+            /* comme SAE Python, ici distance entre user et contenu */
+            $distanceEuclidienne = sqrt( ( ( $valence_contenu - $valence ) ** 2 ) + ( ( $arousal_contenu - $arousal ) ** 2) ) ; 
 
+            $item_tags = is_array( $item->tags ) ? $item->tags : [] ;
+            $verif_tags = count( array_intersect( $user_tags, $item_tags ) ) > 0 ;
+            $score_tags = $verif_tags ? -0.15 : 0 ; /* pour faire remonter dans le classement si contenu avec le tags */
 
-            return $distanceVersUser + $bonusTag ;
-        })
-        $choix_contenu = ;
-        return $choix_contenu->first() ;
-    
-    
+            return $distanceEuclidienne + $score_tags ;
+            
+        } )->first() ;
+        
+        return $choix_contenu ;
     }
 
 
-    
     /* Cette fonction permet de lire la session envoyer depuis le formulaire 
      * et calculer a l'aide de fonction présente dans le controller de la page
      * formulaire .
@@ -84,6 +80,11 @@ class UserPageController extends Controller {
     public function lecture_session( Request $requete ) { 
     
         $mood_session = $requete->session()->get('mood_session') ; /* demande la session deja envoyer du meme nom */
+        
+        /* Si jamais l'utilisateur entre directement sur la page user ( le renvoyer vers le formulaire ) */
+        if ( $mood_session == false) {
+            return redirect()->route('form_question') ; 
+        }
 
         $contenue = $this->requete_contenue_user( $mood_session ) ; /* requete afiner par rapport au mood du user */
         $proposition = $this->etape_1_PropositionContenu( $mood_session , $contenue ) ; 
