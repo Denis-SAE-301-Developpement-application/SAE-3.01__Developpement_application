@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Content;
+use App\Models\Contenu;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 
@@ -12,8 +12,9 @@ class UserPageController extends Controller {
     public function user_page() {
         return view('user_page') ;
     }
-                            
-                                /*------------------- 1 - étape  -----------------*/
+    
+                                        
+    /*------------------- 1 - étape  -----------------*/
 
     /* Cette fonction permet de crée la requete qui sera envoyer 
      * a la db afin que tout les contenue ne sois pas directement
@@ -34,7 +35,7 @@ class UserPageController extends Controller {
         $contenue_min_arousal = max( -1.0, $arousal - $marge ) ;
         $contenue_max_arousal = min( 1.0, $arousal + $marge ) ;
 
-        $requete_sql_contenu = Content::query()
+        $requete_sql_contenu = Contenu::query()
             ->whereBetween( 'valence' , [ $contenue_min_valence , $contenue_max_valence ] )
             ->whereBetween( 'arousal' , [ $contenue_min_arousal , $contenue_max_arousal ] )
             ->limit($limite)->get() ;
@@ -43,9 +44,8 @@ class UserPageController extends Controller {
         return $requete_sql_contenu ;
         
     }
-
-     /* Cette fonction permet 
-     */    
+    
+    /* Cette fonction permet .... */    
      
     public function etape_1_PropositionContenu(array $mood_session , Collection $contenue) {
         
@@ -70,12 +70,13 @@ class UserPageController extends Controller {
             
         } )->first() ;
         
-        return $choix_contenu ;
+        return $choix_contenue ;
     }
 
-                                        /*------------------- 2 - étape  -----------------*/
-     /* Cette fonction permet 
-     */    
+    /*------------------- 2 - étape  -----------------*/
+    
+    
+    /* Cette fonction permet ...... */    
      
     public function requete_vers_neutre_user( array $mood_session , int $limite = 25 ) : Collection {
     
@@ -90,7 +91,7 @@ class UserPageController extends Controller {
         $maxArousal = min( 1.0 , max( $arousal , 0.0 ) + 0.5 ) ;
         
         /* Construction de la commande vers la db */
-        $requete_intermediaire_contenue = Content::query()
+        $requete_intermediaire_contenue = Contenu::query()
             ->whereBetween( 'valence' , [ $minValence , $maxValence ] )
             ->whereBetween( 'arousal' , [ $minArousal , $maxArousal ] )
             ->limit( $limite )
@@ -99,6 +100,7 @@ class UserPageController extends Controller {
         return $requete_intermediaire_contenue ;
     }
     
+       
     public function etape_2_VersNeutreContenu( array $mood_session , Collection $contenue ) {
         
         $valence = $mood_session['valence'] ;
@@ -152,8 +154,8 @@ class UserPageController extends Controller {
         } )->first() ;
         
     }
-
-    /* Cette fonction permet de lire la session envoyer depuis le formulaire 
+    
+        /* Cette fonction permet de lire la session envoyer depuis le formulaire 
      * et calculer a l'aide de fonction présente dans le controller de la page
      * formulaire .
      */    
@@ -162,10 +164,25 @@ class UserPageController extends Controller {
     
         $mood_session = $requete->session()->get('mood_session') ; /* demande la session deja envoyer du meme nom */
         
-        /* Si jamais l'utilisateur entre directement sur la page user ( le renvoyer vers le formulaire ) */
-        if ( $mood_session == false) {
+        // Cause des problème pour une erreur de token { unexcepted mais y est bien a voir 
+        
+        /* Si jamais l'utilisateur entre directement sur la page user , le renvoyer vers le formulaire  
+        if ( $mood_session == false ) {
             return redirect()->route('form_question') ; 
         }
+        
+        */
+        
+        // Jeu de test temporaire si la session est vide 
+        if (empty($mood_session)) {
+            $mood_session = [
+                'zone'    => 'Test',
+                'valence' => -0.55,
+                'arousal' => 0.65,
+                'tags'    => [],
+            ];
+        }
+        
         
         /*-------- Etape_1 : ------*/
         $contenue = $this->requete_contenue_user( $mood_session ) ; /* requete afiner par rapport au mood du user */
