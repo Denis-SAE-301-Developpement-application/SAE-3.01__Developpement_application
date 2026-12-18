@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('contenus', function (Blueprint $table) {
             $table->id();
-            $table->string('titre', 150);
+            $table->string('titre', 150)->nullable();
             $table->string('chemin_fichier', 255)->nullable();
             $table->text('texte')->nullable();
             $table->decimal('valence', 4, 2);
