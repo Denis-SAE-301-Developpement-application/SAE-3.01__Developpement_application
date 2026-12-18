@@ -31,7 +31,7 @@ Route::get('/for_us', [For_usController::class, 'for_us'])->name('for_us');
 Route::get('/form_question', [Form_QuestionController::class, 'form_question'])->name('form_question');
 
 /*pour User_page*/
-Route::get('/user_page', [UserPageController::class, 'user_page'])->name('user_page');
+Route::get('/user_page', [UserPageController::class, 'lecture_session'])->name('user_page');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
