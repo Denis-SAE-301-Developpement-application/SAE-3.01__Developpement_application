@@ -135,29 +135,56 @@ Si cela se lance correctement et que vous voyez l'interface Laravel, vous pouvez
 
 ### Fichier important du projet
 
-Pour les icônes : https://lucide.dev/icons/
-
-moodaligner/vite.config.js    /* ajoute des fichiers CSS et JS à l'intérieur */
+      /* Structure principale commune a tous les pages  */
+  
+moodaligner/resources/css/css_structure/style_begin.css /* contient css structure js avec commun a chaque page */
+moodaligner/resources/js/js_structure/script_begin.js /* contient la structure js avec commun a chaque page */
+moodaligner/resources/views/html_structure/begin.blade.php /* contient la structure html avec le header commun a chaque page */
+moodaligner/resources/views/html_structure/end.blade.php /* contient la structure html avec le footer commun a chaque page */
 
     /* Partie Index de l'utilisateur */
 
 moodaligner/app/Http/Controllers/IndexController    /* fichier avec les routes + initialisation de la route index */
 moodaligner/resources/js/script_index.js    /* fichier Javascript (celui à modifier pour la page index) */
-moodaligner/resources/css/style_index.js    /* fichier CSS (celui à modifier pour la page index) */
+moodaligner/resources/css/style_index.css    /* fichier CSS (celui à modifier pour la page index) */
 moodaligner/resources/views/index.blade.php    /* fichier HTML (celui à modifier pour la page index) */
 
     /* Partie Page About Us */
 
 moodaligner/app/Http/Controllers/AboutController    /* fichier avec les routes + initialisation de la route about */
 moodaligner/resources/js/script_about.js    /* fichier Javascript (celui à modifier pour la page about) */
-moodaligner/resources/css/style_about.js    /* fichier CSS (celui à modifier pour la page about) */
+moodaligner/resources/css/style_about.css    /* fichier CSS (celui à modifier pour la page about) */
 moodaligner/resources/views/about_us.blade.php    /* fichier HTML (celui à modifier pour la page about us) */
 
-    /* Autre Partie */
+    /* Partie Page For us */
+  
+moodaligner/app/Http/Controllers/For_usController.php    /* fichier avec les routes + initialisation de la route for_us */
+moodaligner/resources/js/script_for_us.js    /* fichier Javascript (celui à modifier pour la page  for_us ) */
+moodaligner/resources/css/style_for_us.css    /* fichier CSS (celui à modifier pour la page  for_us ) */
+moodaligner/resources/views/for_us.blade.php    /* fichier HTML (celui à modifier pour la page  for_us ) */
 
+    /* Partie Page form_question */
+  
+moodaligner/app/Http/Controllers/Form_QuestionController.php    /* fichier avec les routes + initialisation de la route form_question */
+moodaligner/resources/js/script_form_question.js    /* fichier Javascript (celui à modifier pour la page  form_question ) */
+moodaligner/resources/css/style_form_question.css    /* fichier CSS (celui à modifier pour la page  form_question ) */
+moodaligner/resources/views/form_question.blade.php  /* fichier HTML (celui à modifier pour la page  form_question ) */
+
+    /* Partie Page user_page */
+  
+moodaligner/app/Http/Controllers/UserPageController.php    /* fichier avec les routes + initialisation de la route user_page */
+moodaligner/resources/js/script_user_page.js    /* fichier Javascript (celui à modifier pour la page  user_page ) */
+moodaligner/resources/css/style_user_page.css    /* fichier CSS (celui à modifier pour la page  user_page ) */
+moodaligner/resources/views/user_page.blade.php  /* fichier HTML (celui à modifier pour la page  user_page ) */
+
+    /* Autre Partie */
+    
     - Connexion/Inscription/Dashboard
         ==> déjà initialisé par Laravel dans les mêmes répertoires que les pages about et index
-
+        
+    - moodaligner/app/Models/Contenu.php /* Contient la définition de la table utiliser pour les contenue */
+    - moodaligner/routes/web.php /* Contient tout les route a savoir le URL/la_route_de_la_page et leur modalité d'authentification */
+    - moodaligner/vite.config.js    /* ajoute des fichiers CSS et JS à l'intérieur pour les liens entre les pages */
 ---
 
 ### License Framework
