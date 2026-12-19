@@ -21,31 +21,195 @@
             
             <br>
 
-            <h2>Étape 1 : contenue </h2>
+            <!--------- Etape 1 : rappel : cette étape sert a ce synchroniser avec l'état émotionnelle du user pour pas qui se sent pas compris ------------>
+            <small>rappel : cette étape sert a ce synchroniser avec l'état émotionnelle du user pour pas qui se sent pas compris</small>
+            <br>  <!-- a échanger et mettre au propre en css--><br>  <!-- a échanger et mettre au propre en css-->
+            <h2>Étape 1 : contenue - Texte </h2>
 
-                @if (!empty( $proposition ) )
+                @if (!empty( $contenue_de_chaque_categorie ) )
                     <article>
                     
-                            <h2>{{ $proposition->titre }}</h2> <!-- Titre du contenu -->
+                            <br>  <!-- a échanger et mettre au propre en css-->
+                            <p> -------------------------------------------------------------------------------------- </p>
+                            <h3>Titre : {{ $contenue_de_chaque_categorie['texte']->titre }}</h3> <!-- Titre du contenu -->
                             
-                            <br><br> <!-- a échanger et mettre au propre en css-->
+                            <br> <!-- a échanger et mettre au propre en css-->
                             
-                            <p><strong> {{ $proposition->texte }} </strong></p> <!-- Le contenu en lui meme -->
+                            <p><strong> {{ $contenue_de_chaque_categorie['texte']->texte }} </strong></p> <!-- Le contenu en lui meme -->
                             
-                            <br><br> <!-- a échanger et mettre au propre en css-->
+                            <br> <!-- a échanger et mettre au propre en css-->
                             
-                            @if (!empty($proposition->auteur)) <!-- Nom de l'auteur du contenu -->
-                                <p> {{ $proposition->auteur ?? 'Anass Fathi'}} </p>
+                            @if (!empty($contenue_de_chaque_categorie['texte']->auteur)) <!-- Nom de l'auteur du contenu -->
+                                <p> {{ $contenue_de_chaque_categorie['texte']->auteur ?? 'l équipe MoodAligner : Anass/Hamza/Adrian/Hocine/Anas/Ahmed'}} </p>
+                                <br> <!-- a échanger et mettre au propre en css-->
                             @endif
                             
                             <!-- La position Valence / Aousal du contenu -->
-                            <p>  Valence : {{ $proposition->valence }} , Arousal : {{ $proposition->arousal }} </p>
-                            
+                            <p> --- Valeurs du continue afficher --- </p>
+                            <p>  Valence : {{ $contenue_de_chaque_categorie['texte']->valence }} , Arousal : {{ $contenue_de_chaque_categorie['texte']->arousal }} </p>
+                            <p> -------------------------------------------------------------------------------------- </p>
+                            <br>  <!-- a échanger et mettre au propre en css-->
                     </article>
                 @else
                     <p>Désoler nous avons trouver aucun contenue liées a votre état émotionnelle :-( </p>
                 @endif
+                
+                <h2> Étape 1 : contenue - Image </h2>
 
+                @if (!empty( $contenue_de_chaque_categorie ) )
+                    <article>
+                    
+                            <br>  <!-- a échanger et mettre au propre en css-->
+                            <p> -------------------------------------------------------------------------------------- </p>
+                            <h3>Titre : {{ $contenue_de_chaque_categorie['image']->titre }}</h3> <!-- Titre du contenu -->
+                            
+                            <br> <!-- a échanger et mettre au propre en css-->
+                            
+                            <img src="{{ $contenue_de_chaque_categorie['image']->chemin_fichier }}"> </img> <!-- Le contenu en lui meme -->
+                            
+                            <br> <!-- a échanger et mettre au propre en css-->
+                            
+                            @if (!empty($contenue_de_chaque_categorie['image']->auteur)) <!-- Nom de l'auteur du contenu -->
+                                <p> {{ $contenue_de_chaque_categorie['image']->auteur ?? 'l équipe MoodAligner : Anass/Hamza/Adrian/Hocine/Anas/Ahmed'}} </p>
+                                <br> <!-- a échanger et mettre au propre en css-->
+                            @endif
+                            
+                            <!-- La position Valence / Aousal du contenu -->
+                            <p> --- Valeurs du continue afficher --- </p>
+                            <p>  Valence : {{ $contenue_de_chaque_categorie['image']->valence }} , Arousal : {{ $contenue_de_chaque_categorie['image']->arousal }} </p>
+                            <p> -------------------------------------------------------------------------------------- </p>
+                            <br>  <!-- a échanger et mettre au propre en css-->
+                    </article>
+                @else
+                    <p>Désoler nous avons trouver aucun contenue liées a votre état émotionnelle :-( </p>
+                @endif
+                
+                
+                <h2> Étape 1 : contenue - Audio </h2>
+
+                @if (!empty( $contenue_de_chaque_categorie ) )
+                    <article>
+                    
+                            <br>  <!-- a échanger et mettre au propre en css-->
+                            <p> -------------------------------------------------------------------------------------- </p>
+                            <h3>Titre : {{ $contenue_de_chaque_categorie['audio']->titre }}</h3> <!-- Titre du contenu -->
+                            
+                            <br> <!-- a échanger et mettre au propre en css-->
+                            
+                            <audio controls src="{{ $contenue_de_chaque_categorie['audio']->chemin_fichier }}"> </audio> <!-- Le contenu en lui meme -->
+                            
+                            <br> <!-- a échanger et mettre au propre en css-->
+                            
+                            @if (!empty($contenue_de_chaque_categorie['audio']->auteur)) <!-- Nom de l'auteur du contenu -->
+                                <p> {{ $contenue_de_chaque_categorie['audio']->auteur ?? 'l équipe MoodAligner : Anass/Hamza/Adrian/Hocine/Anas/Ahmed'}} </p>
+                                <br> <!-- a échanger et mettre au propre en css-->
+                            @endif
+                            
+                            <!-- La position Valence / Aousal du contenu -->
+                            <p> --- Valeurs du continue afficher --- </p>
+                            <p>  Valence : {{ $contenue_de_chaque_categorie['audio']->valence }} , Arousal : {{ $contenue_de_chaque_categorie['audio']->arousal }} </p>
+                            <p> -------------------------------------------------------------------------------------- </p>
+                            <br>  <!-- a échanger et mettre au propre en css-->
+                    </article>
+                @else
+                    <p>Désoler nous avons trouver aucun contenue liées a votre état émotionnelle :-( </p>
+                @endif
+                
+                <!------------- Etape 2 : rappel : cette étape sert a ramener le user vers le neutre après qu'il se soit fait comprendre par l'étape 1 ------------------>
+                
+            <small>rappel : cette étape sert a ramener le user vers le neutre après qu'il se soit fait comprendre par l'étape 1</small>
+            <br>  <!-- a échanger et mettre au propre en css--><br>  <!-- a échanger et mettre au propre en css-->
+            <h2>Étape 2 : contenue - Texte </h2>
+
+                @if (!empty( $contenue_de_chaque_categorie_neutre ) )
+                    <article>
+                    
+                            <br>  <!-- a échanger et mettre au propre en css-->
+                            <p> -------------------------------------------------------------------------------------- </p>
+                            <h3>Titre : {{ $contenue_de_chaque_categorie_neutre['texte']->titre }}</h3> <!-- Titre du contenu -->
+                            
+                            <br> <!-- a échanger et mettre au propre en css-->
+                            
+                            <p><strong> {{ $contenue_de_chaque_categorie_neutre['texte']->texte }} </strong></p> <!-- Le contenu en lui meme -->
+                            
+                            <br> <!-- a échanger et mettre au propre en css-->
+                            
+                            @if (!empty($contenue_de_chaque_categorie_neutre['texte']->auteur)) <!-- Nom de l'auteur du contenu -->
+                                <p> {{ $contenue_de_chaque_categorie_neutre['texte']->auteur ?? 'l équipe MoodAligner : Anass/Hamza/Adrian/Hocine/Anas/Ahmed'}} </p>
+                                <br> <!-- a échanger et mettre au propre en css-->
+                            @endif
+                            
+                            <!-- La position Valence / Aousal du contenu -->
+                            <p> --- Valeurs du continue afficher --- </p>
+                            <p>  Valence : {{ $contenue_de_chaque_categorie_neutre['texte']->valence }} , Arousal : {{ $contenue_de_chaque_categorie_neutre['texte']->arousal }} </p>
+                            <p> -------------------------------------------------------------------------------------- </p>
+                            <br>  <!-- a échanger et mettre au propre en css-->
+                    </article>
+                @else
+                    <p>Désoler nous avons trouver aucun contenue liées a votre état émotionnelle :-( </p>
+                @endif
+                
+                <h2> Étape 2 : contenue - Image </h2>
+
+                @if (!empty( $contenue_de_chaque_categorie_neutre ) )
+                    <article>
+                    
+                            <br>  <!-- a échanger et mettre au propre en css-->
+                            <p> -------------------------------------------------------------------------------------- </p>
+                            <h3>Titre : {{ $contenue_de_chaque_categorie_neutre['image']->titre }}</h3> <!-- Titre du contenu -->
+                            
+                            <br> <!-- a échanger et mettre au propre en css-->
+                            
+                            <img src="{{ $contenue_de_chaque_categorie_neutre['image']->chemin_fichier }}"> </img> <!-- Le contenu en lui meme -->
+                            
+                            <br> <!-- a échanger et mettre au propre en css-->
+                            
+                            @if (!empty($contenue_de_chaque_categorie_neutre['image']->auteur)) <!-- Nom de l'auteur du contenu -->
+                                <p> {{ $contenue_de_chaque_categorie_neutre['image']->auteur ?? 'l équipe MoodAligner : Anass/Hamza/Adrian/Hocine/Anas/Ahmed'}} </p>
+                                <br> <!-- a échanger et mettre au propre en css-->
+                            @endif
+                            
+                            <!-- La position Valence / Aousal du contenu -->
+                            <p> --- Valeurs du continue afficher --- </p>
+                            <p>  Valence : {{ $contenue_de_chaque_categorie_neutre['image']->valence }} , Arousal : {{ $contenue_de_chaque_categorie_neutre['image']->arousal }} </p>
+                            <p> -------------------------------------------------------------------------------------- </p>
+                            <br>  <!-- a échanger et mettre au propre en css-->
+                    </article>
+                @else
+                    <p>Désoler nous avons trouver aucun contenue liées a votre état émotionnelle :-( </p>
+                @endif
+                
+                
+                <h2> Étape 2 : contenue - Audio </h2>
+
+                @if (!empty( $contenue_de_chaque_categorie_neutre ) )
+                    <article>
+                    
+                            <br>  <!-- a échanger et mettre au propre en css-->
+                            <p> -------------------------------------------------------------------------------------- </p>
+                            <h3>Titre : {{ $contenue_de_chaque_categorie_neutre['audio']->titre }}</h3> <!-- Titre du contenu -->
+                            
+                            <br> <!-- a échanger et mettre au propre en css-->
+                            
+                            <audio controls src="{{ $contenue_de_chaque_categorie_neutre['audio']->chemin_fichier }}"> </audio> <!-- Le contenu en lui meme -->
+                            
+                            <br> <!-- a échanger et mettre au propre en css-->
+                            
+                            @if (!empty($contenue_de_chaque_categorie_neutre['audio']->auteur)) <!-- Nom de l'auteur du contenu -->
+                                <p> {{ $contenue_de_chaque_categorie_neutre['audio']->auteur ?? 'l équipe MoodAligner : Anass/Hamza/Adrian/Hocine/Anas/Ahmed'}} </p>
+                                <br> <!-- a échanger et mettre au propre en css-->
+                            @endif
+                            
+                            <!-- La position Valence / Aousal du contenu -->
+                            <p> --- Valeurs du continue afficher --- </p>
+                            <p>  Valence : {{ $contenue_de_chaque_categorie_neutre['audio']->valence }} , Arousal : {{ $contenue_de_chaque_categorie_neutre['audio']->arousal }} </p>
+                            <p> -------------------------------------------------------------------------------------- </p>
+                            <br>  <!-- a échanger et mettre au propre en css-->
+                    </article>
+                @else
+                    <p>Désoler nous avons trouver aucun contenue liées a votre état émotionnelle :-( </p>
+                @endif
+    
         </div>
         
       </div>
