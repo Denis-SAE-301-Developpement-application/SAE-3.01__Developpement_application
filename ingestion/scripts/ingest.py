@@ -11,12 +11,12 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
 
 
-# ============================================================
-# 1. CONFIGURATION
-# ============================================================
 
-# Emplacement du script :
-# projet/ingestion/scripts/ingest.py
+# 1 - CONFIGURATION
+
+
+# Emplacement du script
+# racine/ingestion/scripts/ingest.py
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parent.parent
@@ -37,9 +37,9 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-# ============================================================
-# 2. CONNEXION POSTGRESQL
-# ============================================================
+
+# 2 - CONNEXION POSTGRESQL
+
 
 load_dotenv(PROJECT_ROOT / ".env")
 
@@ -58,9 +58,9 @@ engine = create_engine(
 )
 
 
-# ============================================================
-# 3. REFERENTIELS : CATEGORIES ET TAGS
-# ============================================================
+
+# 3 - REFERENTIELS : CATEGORIES ET TAGS
+
 
 CATEGORIES = {
     1: "texte",
@@ -137,7 +137,7 @@ def initialize_reference_tables(connection):
                 f"Conflit de tag : ID={tag_id}, nom={name}"
             )
 
-    # Synchronisation des séquences PostgreSQL
+    # synchronisation des séquences PostgreSQL
     # afin d'éviter une collision lors des prochaines insertions.
 
     for table in ("categories_contenu", "tags"):
@@ -155,9 +155,9 @@ def initialize_reference_tables(connection):
     logger.info("Catégories et tags initialisés.")
 
 
-# ============================================================
-# 4. LECTURE DES CSV
-# ============================================================
+
+# 4 - LECTURE DES CSV
+
 
 def load_csv(file_path):
     """
@@ -193,9 +193,9 @@ def load_csv(file_path):
     return df
 
 
-# ============================================================
-# 5. NORMALISATION ET VALIDATION
-# ============================================================
+
+# 5 - NORMALISATION ET VALIDATION
+
 
 def clean_string(value):
     if value is None:
@@ -334,9 +334,9 @@ def validate_content(row, category_id, category, row_number):
     }
 
 
-# ============================================================
-# 6. IDEMPOTENCE ET INSERTION DES CONTENUS
-# ============================================================
+
+# 6 - IDEMPOTENCE ET INSERTION DES CONTENUS
+
 
 def get_content_fingerprint(content):
     """
@@ -430,9 +430,9 @@ def insert_content(connection, content):
     return result.scalar_one(), True
 
 
-# ============================================================
-# 7. ATTRIBUTION DES TAGS
-# ============================================================
+
+# 7 - ATTRIBUTION DES TAGS
+
 
 def get_tags_for_content(valence, arousal):
 
@@ -479,9 +479,9 @@ def insert_content_tags(connection, content_id, tag_ids):
         )
 
 
-# ============================================================
-# 8. INGESTION D'UN CSV
-# ============================================================
+
+# 8 - INGESTION D'UN CSV
+
 
 def ingest_file(connection, category, file_path):
 
@@ -564,9 +564,7 @@ def ingest_file(connection, category, file_path):
     return inserted, skipped
 
 
-# ============================================================
-# 9. EXECUTION PRINCIPALE
-# ============================================================
+# 9 -EXECUTION PRINCIPALE
 
 def main():
 
