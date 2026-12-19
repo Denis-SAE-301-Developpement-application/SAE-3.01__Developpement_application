@@ -22,8 +22,8 @@ class UserPageController extends Controller {
      * contenue de meme arousal/valence que l'émotion de l'utilisateur
      */    
 
-    public function requete_contenue_user(array $mood_session, float $marge = 0.4, int $limite = 25): Collection  {
-    
+    public function requete_contenue_user(array $mood_session, int $categorie_id, float $marge = 0.4, int $limite = 25 ): Collection  {
+        
         $valence = $mood_session['valence'] ;
         $arousal = $mood_session['arousal'] ;
     
@@ -36,6 +36,7 @@ class UserPageController extends Controller {
         $contenue_max_arousal = min( 1.0, $arousal + $marge ) ;
 
         $requete_sql_contenu = Contenu::query()
+            ->where('categorie_id', $categorie_id)
             ->whereBetween( 'valence' , [ $contenue_min_valence , $contenue_max_valence ] )
             ->whereBetween( 'arousal' , [ $contenue_min_arousal , $contenue_max_arousal ] )
             ->limit($limite)->get() ;
@@ -78,8 +79,8 @@ class UserPageController extends Controller {
     
     /* Cette fonction permet ...... */    
      
-    public function requete_vers_neutre_user( array $mood_session , int $limite = 25 ) : Collection {
-    
+    public function requete_vers_neutre_user( array $mood_session , int $categorie_id , int $limite = 25 ) : Collection {
+
         $valence = $mood_session['valence']  ;
         $arousal = $mood_session['arousal']  ;
 
@@ -92,6 +93,7 @@ class UserPageController extends Controller {
         
         /* Construction de la commande vers la db */
         $requete_intermediaire_contenue = Contenu::query()
+            ->where('categorie_id', $categorie_id)
             ->whereBetween( 'valence' , [ $minValence , $maxValence ] )
             ->whereBetween( 'arousal' , [ $minArousal , $maxArousal ] )
             ->limit( $limite )
@@ -161,7 +163,14 @@ class UserPageController extends Controller {
      */    
      
     public function lecture_session( Request $requete ) { 
-    
+        
+        $categorie_id = [
+            'texte' => 1 ,
+            'image' => 2 ,
+            'audio' => 3 ,
+        ] ;
+
+
         $mood_session = $requete->session()->get('mood_session') ; /* demande la session deja envoyer du meme nom */
         
         // Cause des problème pour une erreur de token { unexcepted mais y est bien a voir 
@@ -182,21 +191,28 @@ class UserPageController extends Controller {
                 'tags'    => [],
             ];
         }
-        
-        
-        /*-------- Etape_1 : ------*/
-        $contenue = $this->requete_contenue_user( $mood_session ) ; /* requete afiner par rapport au mood du user */
-        $proposition = $this->etape_1_PropositionContenu( $mood_session , $contenue ) ; 
-               
-        /*-------- Etape_2 : ------*/
-        $contenue_vers_neutre = $this->requete_vers_neutre_user( $mood_session ) ;
-        $versNeutre = $this->etape_2_VersNeutreContenu( $mood_session , $contenue_vers_neutre ) ;
+                
+        $contenue_de_chaque_categorie = [] ;
+        $contenue_de_chaque_categorie_neutre = [] ;
+
+        foreach ( $categorie_id as $cle => $valeur ) {
+            
+            /*-------- Etape_1 : ------*/
+            $contenue = $this->requete_contenue_user($mood_session, $valeur );
+            $contenue_de_chaque_categorie[ $cle ] = $this->etape_1_PropositionContenu( $mood_session , $contenue ) ;
+            
+            /*-------- Etape_2 : ------*/
+            $contenue_vers_neutre = $this->requete_vers_neutre_user( $mood_session , $valeur ) ;
+            $contenue_de_chaque_categorie_neutre[ $cle ] = $this->etape_2_VersNeutreContenu( $mood_session , $contenue_vers_neutre ) ;
+            
+        }
         
         return view( 'user_page', [
             'mood_session' => $mood_session ,
-            'proposition' => $proposition ,
-            'versNeutre' => $versNeutre ,
+            'contenue_de_chaque_categorie' => $contenue_de_chaque_categorie ,
+            'contenue_de_chaque_categorie_neutre' => $contenue_de_chaque_categorie_neutre ,
         ] ) ;
+        
     }
     
 }
