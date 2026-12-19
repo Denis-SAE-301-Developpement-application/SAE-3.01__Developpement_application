@@ -88,10 +88,10 @@ Architecture :
             contenus_textes.csv
             contenus_images.csv
             contenus_audios.csv
-        audio/
-            fichiers MP3
         scripts/
             ingest.py
+
+pour les fichier audio ceux si sont dans public/ingestion/audio
 
 ##### Lancer le script d'ingestion
 Depuis la racine du projet, avec l'environnement virtuel Python activé :\
@@ -118,7 +118,7 @@ Ouvrir deux autres terminaux.
 Le premier terminal servira aux différentes commandes sur le système.
 
 #### Étape 11 : Lancement final
-Ouvrir un navigateur et lancer : http://127.0.0.1:8000 \
+Ouvrir un navigateur et lancer : http://127.0.0.1:8000/
 Si cela se lance correctement et que vous voyez l'interface Laravel, vous pouvez vous enregistrer (register).
 
 ---
